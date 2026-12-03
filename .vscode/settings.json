@@ -1,0 +1,6 @@
+{
+    "liveServer.settings.port": 5507,
+    "github.copilot.enable": {
+        "*": false
+    }
+}

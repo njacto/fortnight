@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f4f1e8">
+	<title>Chessboard</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js"></script>
+</head>
+<body>
+	<main class="game-shell">
+		<header class="topbar">
+			<a class="wordmark" href="#" aria-label="Chess home">SQUARE<span>ONE</span></a>
+			<div class="topbar-note"><span class="status-dot"></span> LOCAL GAME</div>
+			<button class="icon-button" type="button" aria-label="Open menu">&#9776;</button>
+		</header>
+
+		<section class="game-layout" aria-label="Chess game">
+			<div class="board-column">
+				<div class="game-heading">
+					<div><p class="eyebrow">CASUAL MATCH <span>·</span> 10 MIN</p><h1>White to move</h1></div>
+					<button class="more-button" type="button" aria-label="More game options">&#8942;</button>
+				</div>
+
+				<div class="player player-top">
+					<div class="avatar avatar-dark" aria-hidden="true">B</div>
+					<div class="player-name"><strong>Black</strong><span>Guest player</span></div>
+					<div class="clock">10:00</div>
+				</div>
+
+				<div class="board-wrap">
+					<div class="board" id="board" role="grid" aria-label="Chessboard">
+						<div class="rank" role="row">
+							<button class="square light black piece-black-rook" role="gridcell" id="a8" aria-label="a8, black rook"></button><button class="square dark black piece-black-knight" role="gridcell" id="b8" aria-label="b8, black knight"></button><button class="square light black piece-black-bishop" role="gridcell" id="c8" aria-label="c8, black bishop"></button><button class="square dark black piece-black-queen" role="gridcell" id="d8" aria-label="d8, black queen"></button><button class="square light black piece-black-king" role="gridcell" id="e8" aria-label="e8, black king"></button><button class="square dark black piece-black-bishop" role="gridcell" id="f8" aria-label="f8, black bishop"></button><button class="square light black piece-black-knight" role="gridcell" id="g8" aria-label="g8, black knight"></button><button class="square dark black piece-black-rook" role="gridcell" id="h8" aria-label="h8, black rook"></button>
+						</div>
+						<div class="rank" role="row">
+							<button class="square black dark piece-black-pawn" role="gridcell" id="a7" aria-label="a7, black pawn"></button><button class="square light black piece-black-pawn" role="gridcell" id="b7" aria-label="b7, black pawn"></button><button class="square dark black piece-black-pawn" role="gridcell" id="c7" aria-label="c7, black pawn"></button><button class="square light black piece-black-pawn" role="gridcell" id="d7" aria-label="d7, black pawn"></button><button class="square dark black piece-black-pawn" role="gridcell" id="e7" aria-label="e7, black pawn"></button><button class="square light black piece-black-pawn" role="gridcell" id="f7" aria-label="f7, black pawn"></button><button class="square dark black piece-black-pawn" role="gridcell" id="g7" aria-label="g7, black pawn"></button><button class="square light black piece-black-pawn" role="gridcell" id="h7" aria-label="h7, black pawn"></button>
+						</div>
+						<div class="rank" role="row">
+							<button class="square light" role="gridcell" id="a6" aria-label="a6, empty"></button><button class="square dark" role="gridcell" id="b6" aria-label="b6, empty"></button><button class="square light" role="gridcell" id="c6" aria-label="c6, empty"></button><button class="square dark" role="gridcell" id="d6" aria-label="d6, empty"></button><button class="square light" role="gridcell" id="e6" aria-label="e6, empty"></button><button class="square dark" role="gridcell" id="f6" aria-label="f6, empty"></button><button class="square light" role="gridcell" id="g6" aria-label="g6, empty"></button><button class="square dark" role="gridcell" id="h6" aria-label="h6, empty"></button>
+						</div>
+						<div class="rank" role="row">
+							<button class="square dark" role="gridcell" id="a5" aria-label="a5, empty"></button><button class="square light" role="gridcell" id="b5" aria-label="b5, empty"></button><button class="square dark" role="gridcell" id="c5" aria-label="c5, empty"></button><button class="square light" role="gridcell" id="d5" aria-label="d5, empty"></button><button class="square dark" role="gridcell" id="e5" aria-label="e5, empty"></button><button class="square light" role="gridcell" id="f5" aria-label="f5, empty"></button><button class="square dark" role="gridcell" id="g5" aria-label="g5, empty"></button><button class="square light" role="gridcell" id="h5" aria-label="h5, empty"></button>
+						</div>
+						<div class="rank" role="row">
+							<button class="square light" role="gridcell" id="a4" aria-label="a4, empty"></button><button class="square dark" role="gridcell" id="b4" aria-label="b4, empty"></button><button class="square light" role="gridcell" id="c4" aria-label="c4, empty"></button><button class="square dark" role="gridcell" id="d4" aria-label="d4, empty"></button><button class="square light" role="gridcell" id="e4" aria-label="e4, empty"></button><button class="square dark" role="gridcell" id="f4" aria-label="f4, empty"></button><button class="square light" role="gridcell" id="g4" aria-label="g4, empty"></button><button class="square dark" role="gridcell" id="h4" aria-label="h4, empty"></button>
+						</div>
+						<div class="rank" role="row">
+							<button class="square dark" role="gridcell" id="a3" aria-label="a3, empty"></button><button class="square light" role="gridcell" id="b3" aria-label="b3, empty"></button><button class="square dark" role="gridcell" id="c3" aria-label="c3, empty"></button><button class="square light" role="gridcell" id="d3" aria-label="d3, empty"></button><button class="square dark" role="gridcell" id="e3" aria-label="e3, empty"></button><button class="square light" role="gridcell" id="f3" aria-label="f3, empty"></button><button class="square dark" role="gridcell" id="g3" aria-label="g3, empty"></button><button class="square light" role="gridcell" id="h3" aria-label="h3, empty"></button>
+						</div>
+						<div class="rank" role="row">
+							<button class="square light white piece-white-pawn" role="gridcell" id="a2" aria-label="a2, white pawn"></button><button class="square dark white piece-white-pawn" role="gridcell" id="b2" aria-label="b2, white pawn"></button><button class="square light white piece-white-pawn" role="gridcell" id="c2" aria-label="c2, white pawn"></button><button class="square dark white piece-white-pawn" role="gridcell" id="d2" aria-label="d2, white pawn"></button><button class="square light white piece-white-pawn" role="gridcell" id="e2" aria-label="e2, white pawn"></button><button class="square dark white piece-white-pawn" role="gridcell" id="f2" aria-label="f2, white pawn"></button><button class="square light white piece-white-pawn" role="gridcell" id="g2" aria-label="g2, white pawn"></button><button class="square dark white piece-white-pawn" role="gridcell" id="h2" aria-label="h2, white pawn"></button>
+						</div>
+						<div class="rank" role="row">
+							<button class="square dark white piece-white-rook" role="gridcell" id="a1" aria-label="a1, white rook"></button><button class="square light white piece-white-knight" role="gridcell" id="b1" aria-label="b1, white knight"></button><button class="square dark white piece-white-bishop" role="gridcell" id="c1" aria-label="c1, white bishop"></button><button class="square light white piece-white-queen" role="gridcell" id="d1" aria-label="d1, white queen"></button><button class="square dark white piece-white-king" role="gridcell" id="e1" aria-label="e1, white king"></button><button class="square light white piece-white-bishop" role="gridcell" id="f1" aria-label="f1, white bishop"></button><button class="square dark white piece-white-knight" role="gridcell" id="g1" aria-label="g1, white knight"></button><button class="square light white piece-white-rook" role="gridcell" id="h1" aria-label="h1, white rook"></button>
+						</div>
+					</div>
+				</div>
+
+				<div class="player player-bottom">
+					<div class="avatar avatar-light" aria-hidden="true">W</div>
+					<div class="player-name"><strong>You</strong><span>White</span></div>
+					<div class="clock active-clock">10:00</div>
+				</div>
+			</div>
+
+			<aside class="game-sidebar" aria-label="Game controls and move list">
+				<div class="sidebar-heading">
+					<div><p class="eyebrow">YOUR GAME</p><h2>Friendly match</h2></div>
+					<span class="live-tag"><span class="status-dot"></span> LIVE</span>
+				</div>
+				<div class="move-panel">
+					<div class="panel-title"><h3>Moves</h3><span>STARTING POSITION</span></div>
+					<div class="move-list" aria-live="polite">
+						<div class="move-row move-header"><span>#</span><span>White</span><span>Black</span></div>
+						<p class="empty-moves">The first move is yours.</p>
+					</div>
+				</div>
+				<div class="game-actions">
+					<button class="primary-button" type="button"><span aria-hidden="true">&#8635;</span> New game</button>
+					<div class="secondary-actions">
+						<button class="secondary-button" type="button" aria-label="Offer a draw"><span aria-hidden="true">&#8644;</span> Draw</button>
+						<button class="secondary-button" type="button" aria-label="Resign"><span aria-hidden="true">&#9873;</span> Resign</button>
+					</div>
+				</div>
+				<div class="sidebar-footer"><span>BOARD</span><span>1 / 1</span></div>
+			</aside>
+		</section>
+	</main>
+</body>
+</html>
