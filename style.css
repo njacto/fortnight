@@ -9,6 +9,7 @@
 	--square-light: #e8e4d8;
 	--square-dark: #758a73;
 	--board-edge: #30392f;
+	--valid-colour: #62eb53;
 	font-family: "Trebuchet MS", "Avenir Next", sans-serif;
 }
 
@@ -100,6 +101,11 @@ h1 { margin-bottom: 0; font-family: Georgia, "Times New Roman", serif; font-size
 .piece-white-knight::before { content: "\2658"; }
 
 .selected-piece { transform: scale(1.2)}
+.valid-move {background: var(--valid-colour)}
+
+#next-move::first-letter {
+  text-transform: uppercase;
+}
 
 .piece-white-pawn::before { content: "\2659"; }
 
