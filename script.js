@@ -9,8 +9,16 @@ let oppositeMove = {
 let legalMoves = {
     pawn: {
         range: 2,
-        movesY: [+1, +2],
-        movesX: [],
+        moves: [[0, +1], [0, +2]],
+    },
+    knight: {
+        range: 2,
+        moves: [[-1, +2], [+1, +2], [+2, +1], [-2, +1], [-1, -2], [+1, -2],[+2, -1],[-2, -1]]
+
+    },
+    rook: {
+        range: 8,
+        moves: [[0, +99]]
     }
 };
 
@@ -38,21 +46,60 @@ function movePiece(squareNumber, selectedPiece, clickedSquare, lastSquare) {
     advanceMove()
 }
 
-function calculatePossibleMoves(currentPiece, currentSquare) {
+function calculatePossibleMoves(currentPiece, currentSquare, targetSquare) {
     let pieceName = currentPiece.split(/ /g)[2]
 
+    let squareLetter = currentSquare.id.split("")[0]
+    let squareNumber = parseInt(currentSquare.id.split("")[1])
+
     let range = legalMoves[pieceName].range
-    let movesY = legalMoves[pieceName].movesY
-    let movesX = legalMoves[pieceName].movesX
+    let moves = legalMoves[pieceName].moves
 
-    let validSquares = {}
+    let result = false
+    let validSquares = []
 
-    for (let value of movesY) {
-        
+    for (let value of moves) {
+        let colourReverseMult = 1
+        if (currentMove == "black") { colourReverseMult = -1 }
+
+        let moveX = value[0]
+        let moveY = value[1] * colourReverseMult
+
+        let letterNumber = squareLetter.charCodeAt(0)
+
+        if (moveX == 99 || moveY == 99) {
+            for (let i = parseInt(0); i < 8; i++) {
+                let ValidX = 0
+                let ValidY = 0
+
+                if (ValidX > 0) {
+                    ValidX = 1
+                }
+
+                if (ValidY > 0) {
+                    ValidY = 1
+                }
+
+                let validLetter = String.fromCharCode(letterNumber+parseInt(i * ValidX)) 
+                let validNumber = squareNumber + parseInt(i )
+
+                let validId = validLetter + validNumber
+                validSquares.push(validId)
+            }
+        }
+        else {
+            let validLetter = String.fromCharCode(letterNumber+moveX)
+            let validNumber = squareNumber + moveY
+
+            let validId = validLetter + validNumber
+
+            validSquares.push(validId) 
+        }
+
+        console.log(validSquares)
     }
-    
 
-    return true
+    return (validSquares.includes(targetSquare.id))
 }
 
 function squareClicked(square) {
@@ -64,7 +111,7 @@ function squareClicked(square) {
     
     if (currentPiece == " empty" || square.classList.contains(oppositeMove[currentMove])) {
         if (selectedSquare[0]) {
-            if (calculatePossibleMoves(selectedSquare[1])) {
+            if (calculatePossibleMoves(selectedSquare[1], selectedSquare[0], square)) {
 
                 movePiece(squareNumber, selectedSquare[1], square, selectedSquare)
 
