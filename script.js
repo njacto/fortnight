@@ -10,15 +10,18 @@ let legalMoves = {
     pawn: {
         range: 2,
         moves: [[0, +1], [0, +2]],
+        longRange: false
     },
     knight: {
         range: 2,
-        moves: [[-1, +2], [+1, +2], [+2, +1], [-2, +1], [-1, -2], [+1, -2],[+2, -1],[-2, -1]]
+        moves: [[-1, +2], [+1, +2], [+2, +1], [-2, +1], [-1, -2], [+1, -2],[+2, -1],[-2, -1]],
+        longRange: false
 
     },
     rook: {
         range: 8,
-        moves: [[0, +99]]
+        moves: [[0, +99], [0,-99], [-99, 0], [1,0]],
+        longRange: true
     }
 };
 
@@ -67,23 +70,21 @@ function calculatePossibleMoves(currentPiece, currentSquare, targetSquare) {
 
         let letterNumber = squareLetter.charCodeAt(0)
 
-        if (moveX == 99 || moveY == 99) {
-            for (let i = parseInt(0); i < 8; i++) {
-                let ValidX = 0
-                let ValidY = 0
+        if (legalMoves[pieceName].longRange) {
+            for (let i = parseInt(1); i < 8; i++) {
 
-                if (ValidX > 0) {
-                    ValidX = 1
-                }
-
-                if (ValidY > 0) {
-                    ValidY = 1
-                }
-
-                let validLetter = String.fromCharCode(letterNumber+parseInt(i * ValidX)) 
-                let validNumber = squareNumber + parseInt(i )
+                let validLetter = String.fromCharCode(letterNumber+moveX+i)
+                let validNumber = squareNumber + moveY+i
 
                 let validId = validLetter + validNumber
+                let validSquare = document.getElementById(validId)
+
+                console.log(validId)
+                
+                if (! validSquare.ariaLabel.includes("empty")) {
+                    break
+                }
+
                 validSquares.push(validId)
             }
         }
